@@ -133,6 +133,10 @@ One press can send a fan only **one** command. Use **All Off**, and set both of 
 Off. For any other combination (speed and light together), add a command to the set whose request
 carries both settings: Configure Integration > Add command, paste the name and the hex.
 
+The example project shows this on a real button: Living Room Entry, right-hand keypad, **GLOBAL OFF**.
+It is a Toggle button on a shared scene, and both Press On and Off Level send All Off and set Fan Light
+and Fan Speed to Off. Open it when the person wants to see a finished scene button.
+
 ### Two fans on one button
 
 Each fan keeps its own command set and device. Make **one** pair of variables for the group. On every
@@ -165,4 +169,5 @@ live press can prove; do not call an untested button working.
 | The fan's address changed | Write a new command set for the new address, import it, point the device at it and change its address. |
 
 The full illustrated guide, a ready-made command set and an example Designer project are in the
-repository this skill comes from: `docs/Integration Guide.pdf`, `example/`.
+repository this skill comes from: `docs/Integration Guide.pdf`, `example/`. The example has the cycling
+FAN LIGHT and FAN SPEED buttons and the GLOBAL OFF scene button described above.
