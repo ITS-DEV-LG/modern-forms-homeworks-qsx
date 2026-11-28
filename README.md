@@ -56,8 +56,7 @@ generator in step 2.
 - **Five fans per processor.** The processor's Ethernet link holds five devices.
 - **Local network only.** The processor must reach the fan's address, and the address must not change.
 - **The example project** was made before the *All Off* command existed and has 16 commands; import
-  the CSV to get all 17. It has been restored and read back in SQL Server after its final clean-up but
-  not re-opened in Designer since; tell us if it does not open.
+  the CSV to get all 17. It opens in Designer 26.8 and has never been transferred to a processor.
 
 ## Using the Claude skill
 
