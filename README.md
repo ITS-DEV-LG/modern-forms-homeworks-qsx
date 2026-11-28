@@ -56,7 +56,7 @@ generator in step 2.
 - **Five fans per processor.** The processor's Ethernet link holds five devices.
 - **Local network only.** The processor must reach the fan's address, and the address must not change.
 - **The example project** opens in Designer 26.8 and has never been transferred to a processor. Its
-  command set has all 17 commands; no button in it uses *All Off*.
+  command set has all 17 commands, and its GLOBAL OFF button sends *All Off*.
 
 ## Using the Claude skill
 
