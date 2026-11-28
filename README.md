@@ -55,8 +55,8 @@ generator in step 2.
 - **HomeWorks QSX only.** Not checked on RadioRA 3.
 - **Five fans per processor.** The processor's Ethernet link holds five devices.
 - **Local network only.** The processor must reach the fan's address, and the address must not change.
-- **The example project** was made before the *All Off* command existed and has 16 commands; import
-  the CSV to get all 17. It opens in Designer 26.8 and has never been transferred to a processor.
+- **The example project** opens in Designer 26.8 and has never been transferred to a processor. Its
+  command set has all 17 commands; no button in it uses *All Off*.
 
 ## Using the Claude skill
 
