@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Modern Forms Fan on HomeWorks QSX</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column (max 46rem), numbered procedure sections, tables and code scroll inside their own boxes. */
+:root {
+  --bg: #fbfaf8; --surface: #f2efea; --line: #ddd6cb; --fg: #23201c; --muted: #6a6259;
+  --accent: #8A7037; --accent-soft: #efe3d3; --paper: #F6F3EC; --paper-ink: #222222; --paper-body: #5f5a50; --paper-rule: #d9d2c2; --paper-accent: #8A7037; --warn: #8a4b12; --warn-bg: #fbeedd;
+  --display: "Poppins", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #171512; --surface: #221f1b; --line: #3a352e; --fg: #ece7df; --muted: #a39a8e;
+  --accent: #cdb27a; --accent-soft: #33291d; --warn: #f0b878; --warn-bg: #33261a; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #171512; --surface: #221f1b; --line: #3a352e; --fg: #ece7df; --muted: #a39a8e;
+  --accent: #cdb27a; --accent-soft: #33291d; --warn: #f0b878; --warn-bg: #33261a; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 2.5rem 4rem; }
+.cover { background: var(--paper); color: var(--paper-body); border-radius: 10px; padding: clamp(1.5rem, 5vw, 3rem); gap: 0; min-height: 34rem; justify-content: space-between; }
+.cover img.logo { height: 2.1rem; width: auto; max-width: 100%; align-self: flex-start; }
+.cover .title { display: flex; flex-direction: column; gap: 0.8rem; padding-block: 3rem 2.5rem; }
+.cover .eyebrow { color: var(--paper-accent); letter-spacing: 0.18em; }
+.cover h1 { color: var(--paper-ink); font-size: clamp(1.7rem, 5vw, 2.5rem); letter-spacing: -0.02em; }
+.cover .lede { color: var(--paper-body); max-width: 34rem; }
+.cover dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 1rem 1.5rem; margin: 0; padding-top: 1.25rem; border-top: 1px solid var(--paper-rule); }
+.cover dt { font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; color: var(--paper-ink); }
+.cover dd { margin: 0.15rem 0 0; font-size: 0.9rem; }
+footer.doc { font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 1rem; }
+main { max-width: 46rem; margin: 0 auto; display: flex; flex-direction: column; gap: 2.25rem; }
+section, header { display: flex; flex-direction: column; gap: 0.9rem; min-width: 0; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; line-height: 1.25; }
+h1 { font-size: 1.9rem; font-weight: 600; }
+h2 { font-size: 1.25rem; font-weight: 600; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+h3 { font-size: 1rem; font-weight: 500; }
+p, ol, ul { margin: 0; }
+ol, ul { padding-left: 1.3rem; display: flex; flex-direction: column; gap: 0.45rem; }
+.eyebrow { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+.lede { font-size: 1.05rem; color: var(--muted); }
+.meta { font-size: 0.85rem; color: var(--muted); }
+.step { color: var(--accent); margin-right: 0.4rem; }
+code, pre, textarea { font-family: var(--mono); font-size: 0.85rem; }
+code { background: var(--surface); padding: 0.1em 0.35em; border-radius: 4px; }
+pre { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 0.8rem 1rem; overflow-x: auto; margin: 0; }
+pre code { background: none; padding: 0; }
+.ui { font-weight: 600; }
+.note { background: var(--warn-bg); color: var(--warn); border-radius: 6px; padding: 0.75rem 1rem; font-size: 0.93rem; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+th, td { text-align: left; padding: 0.45rem 0.75rem 0.45rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.tool { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1rem; display: flex; flex-direction: column; gap: 0.75rem; }
+.row { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: end; }
+label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.85rem; font-weight: 500; }
+input { font: inherit; font-family: var(--mono); padding: 0.45rem 0.6rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); width: 11rem; max-width: 100%; }
+button { font: inherit; font-weight: 600; padding: 0.5rem 1rem; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent); color: var(--bg); cursor: pointer; }
+button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+textarea { width: 100%; box-sizing: border-box; height: 11rem; background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 6px; padding: 0.6rem; white-space: pre; overflow: auto; resize: vertical; }
+#status { font-size: 0.85rem; color: var(--muted); }
+#err { color: var(--warn); font-size: 0.85rem; }
+figure { margin: 0; display: flex; flex-direction: column; gap: 0.4rem; }
+figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; }
+figure.narrow img { max-width: min(100%, 22rem); }
+figcaption { font-size: 0.82rem; color: var(--muted); }
+@media print { body { padding-block: 0; font-size: 11pt; } main { max-width: none; gap: 1.4rem; } .cover { min-height: 8.6in; break-after: page; }
+  figure, table, .note, pre { break-inside: avoid; } h2, h3 { break-after: avoid; } textarea { height: 7rem; } #copy { display: none; } }
+@page { size: letter; margin: 0.6in; }
+</style>
+
+</head><body>
+<main>
+<header class="cover">
+  <img class="logo" src="images/innovative-logo.png" alt="Innovative Technology Solutions">
+  <div class="title">
+    <span class="eyebrow">Integration guide</span>
+    <h1>Modern Forms smart fan on Lutron HomeWorks QSX</h1>
+    <p class="lede">Control a Modern Forms Wi-Fi fan and its light from Lutron keypads with no gateway and no third-party control system. The HomeWorks processor sends the fan's own local commands over the network.</p>
+  </div>
+  <dl>
+    <div><dt>Prepared by</dt><dd>Innovative Technology Solutions</dd></div>
+    <div><dt>System</dt><dd>Lutron HomeWorks QSX<br>Lutron Designer 26.8</dd></div>
+    <div><dt>Device</dt><dd>Modern Forms smart fan<br>six speeds, dimmable light</dd></div>
+    <div><dt>Issued</dt><dd>25 November 2026<br>Updated 27 November 2026, third issue<br>Built and tested on one job</dd></div>
+  </dl>
+</header>
+
+<section>
+  <h2>How it works and what to expect</h2>
+  <p>A Modern Forms fan accepts commands on its own Wi-Fi address as small web requests (HTTP POST to <code>/mf</code> on port 80). Designer can store raw byte strings in an <span class="ui">Ethernet Device</span> command set and send them from the processor. Each command in this guide is one complete web request, stored as hex.</p>
+  <ul>
+    <li><strong>One-way.</strong> The processor sends and does not listen. Keypad state will not follow changes made from the Modern Forms app or remote.</li>
+    <li><strong>Not a supported integration.</strong> Neither Lutron nor Modern Forms documents this route, and a fan firmware update could change it. Modern Forms' supported route for Lutron is its gateway. Tell the client which one they are getting.</li>
+    <li><strong>HomeWorks QSX only.</strong> We have not checked whether RadioRA 3 offers Ethernet device commands.</li>
+    <li><strong>Local network only.</strong> The processor must be able to reach the fan's IP address. No cloud account is involved.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="step">1</span>Prepare the fan</h2>
+  <ol>
+    <li>Join the fan to the client's Wi-Fi with the Modern Forms app.</li>
+    <li>Give the fan a DHCP reservation (or a static address) in the router. Every command is tied to this address.</li>
+    <li>From a computer on the same network, ask the fan for its status. A JSON reply means the fan is reachable and speaks this protocol.</li>
+  </ol>
+  <pre><code>curl -X POST http://192.168.1.12/mf -H "Content-Type: application/json" -d "{\"queryDynamicShadowData\":1}"</code></pre>
+  <p>The reply lists <code>fanOn</code>, <code>fanSpeed</code>, <code>lightOn</code>, <code>lightBrightness</code> and <code>fanDirection</code>. This query changes nothing on the fan.</p>
+</section>
+
+<section>
+  <h2><span class="step">2</span>Make the command set file</h2>
+  <p>Enter the fan's address. The box below fills with a file in the format Designer's Import button expects: 17 commands, each a full web request in hex.</p>
+  <div class="tool">
+    <div class="row">
+      <label for="ip">Fan IP address <input id="ip" value="192.168.1.12" inputmode="decimal" autocomplete="off"></label>
+      <label for="setname">Command set name <input id="setname" value="Modern Forms Fan" style="font-family:var(--body);width:14rem"></label>
+      <button id="copy" type="button">Copy file text</button>
+    </div>
+    <span id="err" hidden>Enter a valid IPv4 address, for example 192.168.1.12.</span>
+    <textarea id="csv" readonly aria-label="Command set CSV"></textarea>
+    <span id="status">Paste into Notepad and save as <code>Modern Forms Fan.csv</code> (Save as type: All files).</span>
+  </div>
+  <p>Each fan needs its own command set, because the fan's address is written inside every command. For a second fan, enter its address and a different set name (for example <em>Modern Forms Fan Primary Bedroom</em>), and import that file as well. See <em>More than one fan</em> in step 6.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Command</th><th>What the fan receives</th></tr></thead>
+    <tbody id="cmds"></tbody>
+  </table></div>
+  <p class="meta">Speed commands also turn the fan on, and light-level commands also turn the light on. Fans with fewer than six speeds ignore or clamp the higher ones; check the range in the status reply from step 1.</p>
+</section>
+
+<section>
+  <h2><span class="step">3</span>Import the command set</h2>
+  <ol>
+    <li>In Designer, open <span class="ui">Tools &gt; Configure Integration</span> and choose the <span class="ui">Ethernet Device Commands</span> tab.</li>
+    <li>Click <span class="ui">Import</span> and pick the CSV file.</li>
+    <li>Select the new set in the left list. It should show Data Type <span class="ui">Hex</span>, 17 commands, each with direction <span class="ui">To Ethernet device</span>. Leave <span class="ui">Use RS232 terminator</span> unticked.</li>
+    <li>Click <span class="ui">Done</span>.</li>
+  </ol>
+  <figure class="narrow"><img src="images/01-tools-menu.png" alt="Designer Tools menu with Configure Integration" loading="lazy"><figcaption>Tools &gt; Configure Integration.</figcaption></figure>
+  <figure><img src="images/02-command-set.png" alt="Configure Integration dialog showing the imported command set and its hex commands" loading="lazy"><figcaption>The imported set: Data Type Hex, all To Ethernet device. The screenshot was taken before <em>All Off</em> was added, so it shows 16 commands.</figcaption></figure>
+</section>
+
+<section>
+  <h2><span class="step">4</span>Add the fan as an Ethernet device</h2>
+  <ol>
+    <li>Go to <span class="ui">Design &gt; equipment</span> and select the fan's room.</li>
+    <li>If the toolbox has no Ethernet Device tile: click <span class="ui">Edit Toolbox</span>, search <code>Ethernet</code>, select <span class="ui">Ethernet Device</span>, then <span class="ui">Add Device</span> and <span class="ui">Done</span>.</li>
+    <li>Click the <span class="ui">+</span> on the Ethernet Device tile and name the device, for example <em>Living Room Fan</em>.</li>
+    <li>Click <span class="ui">Show Device Details</span> and set the row:</li>
+  </ol>
+  <figure><img src="images/03-toolbox-search.png" alt="Toolbox editor with a search for Ethernet and the Ethernet Device selected" loading="lazy"><figcaption>Edit Toolbox: search Ethernet, select Ethernet Device, Add Device.</figcaption></figure>
+  <div class="scroll"><table>
+    <thead><tr><th>Field</th><th>Value</th></tr></thead>
+    <tbody>
+      <tr><td>Command set</td><td>The set you imported</td></tr>
+      <tr><td>Address</td><td>The fan's reserved IP address</td></tr>
+      <tr><td>Port Number</td><td>80</td></tr>
+      <tr><td>Username / Password</td><td>Leave blank</td></tr>
+      <tr><td>Inter Message Delay</td><td>Default (2048 ms) worked. Lower it if rapid presses feel slow.</td></tr>
+    </tbody>
+  </table></div>
+  <figure><img src="images/04-device-details.png" alt="Ethernet device row with command set, address and port 80" loading="lazy"><figcaption>Device details: command set, address and port 80.</figcaption></figure>
+</section>
+
+<section>
+  <h2><span class="step">5</span>Assign the fan to the processor</h2>
+  <ol>
+    <li>Go to <span class="ui">Design &gt; link assignment</span>.</li>
+    <li>Expand the processor and select its <span class="ui">Ethernet</span> link.</li>
+    <li>Tick the fan under <span class="ui">Assignable items</span>. It appears in the lower table with its address and port. The link showed room for five devices on our job.</li>
+  </ol>
+  <figure><img src="images/05-link-assignment.png" alt="Link assignment view with the fan on the processor's Ethernet link" loading="lazy"><figcaption>The fan assigned to the processor's Ethernet link.</figcaption></figure>
+</section>
+
+<section>
+  <h2><span class="step">6</span>Program the keypad buttons</h2>
+  <h3>Simple: one button, one command</h3>
+  <ol>
+    <li>Go to <span class="ui">Program &gt; devices</span> and select the keypad button.</li>
+    <li>Under <span class="ui">Assignable Items</span>, set <span class="ui">Show All</span> to <span class="ui">Ethernet Devices</span> and the <span class="ui">in</span> list to the fan's room.</li>
+    <li>Tick the fan and pick the command in <span class="ui">Settings</span>, for example <em>Fan Speed 3</em>. Put <em>Fan Off</em> on another button or on Double Tap.</li>
+  </ol>
+
+  <h3>Cycling: each press steps to the next speed or light level</h3>
+  <p>The fan has no "next speed" command, so the processor keeps count in a variable. Each press sends the command for the next step and moves the variable on.</p>
+  <ol>
+    <li>Go to <span class="ui">Program &gt; variables</span> and click <span class="ui">Add variable</span>. Name it <em>Fan Speed</em>. Use <span class="ui">Add state</span> and <span class="ui">Edit</span> to make the states <em>Off, Low, Medium, High</em>, with Off first (the first state is the default).</li>
+    <li>Add a second variable <em>Fan Light</em> with states <em>Off, 25, 50, 75, 100</em>.</li>
+    <li>Go to <span class="ui">Program &gt; devices</span> and select the fan-speed button. Open <span class="ui">Program Type</span>, point at <span class="ui">SingleVariable</span> and choose <em>Fan Speed</em>. Designer warns that the button's existing programming will be removed; move anything you need first.</li>
+    <li>The button now has one tab per state. On each tab, on <span class="ui">Press</span>, add two items from the table below: the fan command (Show All: <span class="ui">Ethernet Devices</span>) and the variable's next state (Show All: <span class="ui">Variables</span>, tick the same variable, pick the state in <span class="ui">Settings</span>).</li>
+    <li>On every state tab, set <span class="ui">Button Type</span> to <span class="ui">Single Action</span>. A Toggle button alternates between its press and off actions, which breaks the cycle. Some keypads default to Toggle.</li>
+    <li>Repeat for the fan-light button with the <em>Fan Light</em> variable.</li>
+  </ol>
+  <figure><img src="images/06-variable-states.png" alt="Fan Speed variable with states Off, Low, Medium, High" loading="lazy"><figcaption>The Fan Speed variable and its four states.</figcaption></figure>
+  <figure class="narrow"><img src="images/07-program-type.png" alt="Program Type menu with SingleVariable and the two variables" loading="lazy"><figcaption>Program Type &gt; SingleVariable &gt; the variable.</figcaption></figure>
+  <figure class="narrow"><img src="images/08-warning.png" alt="Warning that all existing programming will be removed" loading="lazy"><figcaption>Designer removes the button's existing programming.</figcaption></figure>
+  <figure class="narrow"><img src="images/11-button-type.png" alt="Button Type list with Single Action" loading="lazy"><figcaption>Button Type &gt; Single Action, on every state tab.</figcaption></figure>
+  <figure><img src="images/09-command-list.png" alt="Fan ticked as an Ethernet device with the command list open" loading="lazy"><figcaption>Ethernet Devices: tick the fan and pick the command.</figcaption></figure>
+  <figure><img src="images/10-state-tab.png" alt="Low state tab showing Fan Speed 4 and the variable set to Medium" loading="lazy"><figcaption>A finished state tab: on Low, send Fan Speed 4 and set the variable to Medium.</figcaption></figure>
+  <figure><img src="images/13-finished-button.png" alt="Finished fan-speed button in the example project" loading="lazy"><figcaption>The finished FAN SPEED button in the example project.</figcaption></figure>
+  <div class="scroll"><table>
+    <thead><tr><th>Fan Speed tab</th><th>Send command</th><th>Set variable to</th></tr></thead>
+    <tbody>
+      <tr><td>Off</td><td>Fan Speed 2</td><td>Low</td></tr>
+      <tr><td>Low</td><td>Fan Speed 4</td><td>Medium</td></tr>
+      <tr><td>Medium</td><td>Fan Speed 6</td><td>High</td></tr>
+      <tr><td>High</td><td>Fan Off</td><td>Off</td></tr>
+    </tbody>
+  </table></div>
+  <div class="scroll"><table>
+    <thead><tr><th>Fan Light tab</th><th>Send command</th><th>Set variable to</th></tr></thead>
+    <tbody>
+      <tr><td>Off</td><td>Light 100%</td><td>100</td></tr>
+      <tr><td>100</td><td>Light 75%</td><td>75</td></tr>
+      <tr><td>75</td><td>Light 50%</td><td>50</td></tr>
+      <tr><td>50</td><td>Light 25%</td><td>25</td></tr>
+      <tr><td>25</td><td>Light Off</td><td>Off</td></tr>
+    </tbody>
+  </table></div>
+  <p class="meta">The light starts at full brightness and each press dims it, which is what the owner on our job preferred. To start dim and step up instead, send Light 25% from Off and work upward. Three fan speeds keep the cycle to four presses. For all six, add states and use Fan Speed 1 to 6.</p>
+
+  <h3>Fan light in a room scene</h3>
+  <p>A normal scene button can set the fan light along with the room's lights, for example a ROOM button that brings the lamps on and the fan light to 50%.</p>
+  <ol>
+    <li>Select the scene button. On <span class="ui">Press On</span>, add the fan (Show All: <span class="ui">Ethernet Devices</span>) with the command you want, for example <em>Light 50%</em>.</li>
+    <li>On the same tab add the fan's light variable (Show All: <span class="ui">Variables</span>) set to the matching state, <em>50</em>. This keeps the cycling button in step: its next press continues from 50.</li>
+    <li>If the button is a Toggle, open its <span class="ui">Off Level</span> tab. Change the fan's command to <em>Light Off</em> and add the variable set to <em>Off</em>.</li>
+  </ol>
+  <p class="note">Check the Off Level tab every time. When a fan is added to Press On, Designer also adds it to the off press with the first command in the set, which is <em>Fan On</em>. Left alone, turning the room off would start the fan. This happens on each button separately, even when the buttons use the same shared scene, so check every button that uses the scene.</p>
+
+  <h3>More than one fan</h3>
+  <p>Repeat the setup for each fan. Nothing is shared between fans.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Per fan</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>Its own command set (step 2 and 3)</td><td>Every command carries that fan's address</td></tr>
+      <tr><td>Its own Ethernet device (step 4 and 5)</td><td>Pointed at its own command set and address</td></tr>
+      <tr><td>Its own pair of variables</td><td>Each fan keeps its own count. Name them by room, for example <em>Primary Bedroom Fan Speed</em></td></tr>
+    </tbody>
+  </table></div>
+  <p>When programming a button, set the <span class="ui">in</span> list to the fan's room so you tick the right fan and the right variable. The processor's Ethernet link holds five devices. We have run it full, with five fans, so a sixth fan needs another route. Pico remotes can run the same buttons but have no LED.</p>
+
+  <h3>Fan and light off with one press</h3>
+  <p>A button press can send a fan only one command. Designer lists each Ethernet device once per press, so <em>Fan Off</em> and <em>Light Off</em> cannot both go on the same press. The command set therefore includes <em>All Off</em>, a single request that turns off the fan and its light together.</p>
+  <ol>
+    <li>On the button's press (for example GOOD NIGHT), add the fan with the command <em>All Off</em>.</li>
+    <li>Add both of the fan's variables, speed and light, each set to <em>Off</em>, so the cycling buttons start from Off afterwards.</li>
+    <li>If the button is a Toggle, do the same on its <span class="ui">Off Level</span> tab. Designer puts <em>Fan On</em> there by default.</li>
+  </ol>
+  <p>The same idea works for any combination you need: add a command whose request carries more than one setting, for example fan speed and light level together. In <span class="ui">Configure Integration</span>, <span class="ui">Add command</span> adds a row to a set, and both of its cells accept pasted text.</p>
+
+  <h3>Two fans on one button</h3>
+  <p>Fans that should always run together, such as two on a patio, can share one pair of buttons.</p>
+  <ol>
+    <li>Give each fan its own command set and Ethernet device as usual.</li>
+    <li>Make <strong>one</strong> pair of variables for the group, for example <em>Patio Fan Speed</em> and <em>Patio Fan Light</em>.</li>
+    <li>Set the button to <span class="ui">SingleVariable</span> on the group's variable. On every state tab, tick both fans and give each the same command, then set the variable to the next state.</li>
+  </ol>
+  <p class="meta">Confirmed on a live processor with two fans on one keypad. Each press sends one request to each fan.</p>
+
+  <h3>Keypad LED: on whenever the fan or light is on</h3>
+  <p>Designer's LED logic only follows lighting zones, so a button that controls an Ethernet device shows nothing by default. LED Logic is set separately on each state tab, which allows a workaround:</p>
+  <ol>
+    <li>On the <em>Off</em> tab, leave <span class="ui">LED Logic</span> on <span class="ui">Scene</span>.</li>
+    <li>On every other tab, open <span class="ui">LED Logic</span> and tick <span class="ui">Reverse Logic</span>. The field then reads <em>Scene (Reverse Logic)</em>.</li>
+  </ol>
+  <figure class="narrow"><img src="images/12-led-logic.png" alt="LED Logic list with Reverse Logic ticked on the Low state" loading="lazy"><figcaption>Reverse Logic ticked on an on-state tab.</figcaption></figure>
+  <p class="meta">Confirmed on a live processor. The LED follows the keypad's own count, not the fan itself.</p>
+</section>
+
+<section>
+  <h2><span class="step">7</span>Save, transfer and test</h2>
+  <ol>
+    <li>Save the project and run a Transfer.</li>
+    <li>Press each button through a full cycle and watch the fan. Every press should produce one change.</li>
+    <li>Press quickly several times to see how the fan keeps up, and adjust the inter-message delay if needed.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Example project in this package</h2>
+  <p><code>Modern Forms Fan Example.hw</code> is a small HomeWorks QSX project made only to show this integration. Open it in Lutron Designer 26.8 or later (Places &gt; Browse local) and look at how each piece is set up.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Where to look</th><th>What is there</th></tr></thead>
+    <tbody>
+      <tr><td>Tools &gt; Configure Integration</td><td>The <em>Modern Forms Fan</em> command set, 16 hex commands. The example was made before <em>All Off</em> existed; import the CSV in this package to get all 17.</td></tr>
+      <tr><td>Design &gt; equipment &gt; Living Room</td><td>The Ethernet device at 192.168.1.12, port 80</td></tr>
+      <tr><td>Design &gt; link assignment</td><td>The device on the processor's Ethernet link</td></tr>
+      <tr><td>Program &gt; variables</td><td><em>Fan Speed</em> and <em>Fan Light</em> with their states</td></tr>
+      <tr><td>Program &gt; devices &gt; Living Room Entry, right-hand keypad</td><td>FAN LIGHT and FAN SPEED buttons: cycling, Single Action, LED set per state</td></tr>
+    </tbody>
+  </table></div>
+  <p>The example has never been transferred to a processor, and 192.168.1.12 is a placeholder address. The commands and the cycling are the same as on the job this guide was tested on.</p>
+  <h3>Files in the package</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>File</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td>Integration Guide (PDF and HTML)</td><td>This document. The HTML version includes the command-set generator from step 2.</td></tr>
+      <tr><td>Modern Forms Fan Example.hw</td><td>The example Designer project</td></tr>
+      <tr><td>Modern Forms Fan - command set.csv</td><td>Ready-to-import command set for a fan at 192.168.1.12</td></tr>
+      <tr><td>make_commands.py</td><td>Optional Python script that writes the same file for any address</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>Limits to explain to the client</h2>
+  <ul>
+    <li><strong>The keypad can fall out of step.</strong> If someone changes the fan from the app or remote, the next keypad press continues from where the keypad last left it. Cycling through to Off brings them back together.</li>
+    <li><strong>After a transfer the cycle starts at Off.</strong> The first press sends the first step of the cycle whatever the fan is doing.</li>
+    <li><strong>No real status on the keypad.</strong> With the LED setup above, the LEDs show the keypad's own count, not the fan's real state.</li>
+    <li><strong>The address must not change.</strong> A new router or a lost reservation breaks control until the device address and the command set are updated.</li>
+  </ul>
+  <h3>If nothing happens</h3>
+  <ul>
+    <li>Repeat the status query from step 1. No reply means a network problem, not a Designer problem.</li>
+    <li>Check the device's address and port (80), and that it is ticked on the processor's Ethernet link.</li>
+    <li>Check that the processor and the fan can reach each other: same subnet, or routing between VLANs with client isolation off on the Wi-Fi network.</li>
+    <li>Regenerate the file if the fan's address changed, import it as a new set and point the device at it.</li>
+  </ul>
+</section>
+<footer class="doc">Innovative Technology Solutions &middot; Lutron lighting control &middot; Modern Forms fan on HomeWorks QSX</footer>
+</main>
+
+<script>
+(function () {
+  var CMDS = [["Fan On", {fanOn: true}], ["Fan Off", {fanOn: false}]];
+  for (var n = 1; n <= 6; n++) CMDS.push(["Fan Speed " + n, {fanOn: true, fanSpeed: n}]);
+  CMDS.push(["Fan Forward", {fanDirection: "forward"}], ["Fan Reverse", {fanDirection: "reverse"}],
+            ["Light On", {lightOn: true}], ["Light Off", {lightOn: false}]);
+  [25, 50, 75, 100].forEach(function (p) { CMDS.push(["Light " + p + "%", {lightOn: true, lightBrightness: p}]); });
+  CMDS.push(["All Off", {fanOn: false, lightOn: false}]);
+  var DIR = "Command Direction (To 3rd Party = To, From 3rd Party = From, To & From 3rd Party = Both)";
+  var ip = document.getElementById("ip"), setname = document.getElementById("setname"),
+      csv = document.getElementById("csv"), err = document.getElementById("err"),
+      status = document.getElementById("status"), copy = document.getElementById("copy");
+
+  function hex(text) {
+    var out = [];
+    for (var i = 0; i < text.length; i++) out.push(("0" + text.charCodeAt(i).toString(16)).slice(-2).toUpperCase());
+    return out.join(" ");
+  }
+  function request(addr, body) {
+    var b = JSON.stringify(body);
+    return "POST /mf HTTP/1.1\r\nHost: " + addr + "\r\nContent-Type: application/json\r\nContent-Length: " +
+           b.length + "\r\nConnection: close\r\n\r\n" + b;
+  }
+  function validIp(v) {
+    var m = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(v);
+    return !!m && m.slice(1).every(function (x) { return +x <= 255; });
+  }
+  function render() {
+    var addr = ip.value.trim(), name = (setname.value.trim() || "Modern Forms Fan").replace(/[",]/g, " ");
+    var ok = validIp(addr);
+    err.hidden = ok;
+    if (!ok) { csv.value = ""; return; }
+    var lines = ["Command Set,Data Format (ASCII or Hex),Terminator String", name + ",Hex,",
+                 "---End of Integration Command Set---", 'Command Set,Command Name,"' + DIR + '",Command Data'];
+    CMDS.forEach(function (c) { lines.push(name + "," + c[0] + ",To," + hex(request(addr, c[1]))); });
+    lines.push("---End of Integration Command---");
+    csv.value = lines.join("\r\n") + "\r\n";
+  }
+  document.getElementById("cmds").innerHTML = CMDS.map(function (c) {
+    return "<tr><td>" + c[0] + "</td><td><code>" + JSON.stringify(c[1]) + "</code></td></tr>";
+  }).join("");
+  ip.addEventListener("input", render);
+  setname.addEventListener("input", render);
+  copy.addEventListener("click", function () {
+    if (!csv.value) return;
+    function fallback() { csv.focus(); csv.select(); status.textContent = "Text selected. Press Ctrl+C, then paste into Notepad and save as a .csv file."; }
+    try {
+      navigator.clipboard.writeText(csv.value).then(function () {
+        status.textContent = "Copied. Paste into Notepad and save as a .csv file (Save as type: All files).";
+      }, fallback);
+    } catch (e) { fallback(); }
+  });
+  render();
+})();
+</script>
+
+</body></html>
